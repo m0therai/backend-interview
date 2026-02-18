@@ -1,0 +1,21 @@
+{
+  "name": "backend-interview",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "test:debug": "vitest run tests/01-debug.test.js",
+    "test:feature": "vitest run tests/02-feature.test.js",
+    "test:llm": "vitest run tests/03-llm.test.js",
+    "test": "vitest run",
+    "test:all": "vitest run"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "@anthropic-ai/sdk": "^0.39.0"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.0",
+    "supertest": "^7.0.0"
+  }
+}
