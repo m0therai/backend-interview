@@ -69,4 +69,4 @@ This API is going to production. Make the tests pass, then let's talk about what
 npm run test:production
 ```
 
-After the tests pass, be ready to discuss: rate limiting, caching, monitoring, error handling at scale — whatever you'd want before deploying this.
+After the tests pass, be ready to discuss what else you'd change before deploying this.
