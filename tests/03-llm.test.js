@@ -106,4 +106,48 @@ describe('Exercise 3: Fix the LLM summarization', () => {
     expect(res.body).toHaveProperty('key_points');
     expect(Array.isArray(res.body.key_points)).toBe(true);
   });
+
+  it('should handle invalid JSON from the LLM without crashing', async () => {
+    // LLM returns plain text instead of JSON on first call, valid JSON on retry
+    mockCreate
+      .mockResolvedValueOnce({
+        content: [{ type: 'text', text: 'Here is a summary of the note about machine learning...' }],
+      })
+      .mockResolvedValueOnce({
+        content: [
+          {
+            type: 'text',
+            text: JSON.stringify({
+              summary: 'ML overview',
+              key_points: ['ML is a subset of AI'],
+            }),
+          },
+        ],
+      });
+
+    const res = await request(app).post(`/notes/${noteId}/summarize`);
+
+    // Should recover — either retry and succeed, or return a structured fallback
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveProperty('summary');
+    expect(res.body).toHaveProperty('key_points');
+  });
+
+  it('should truncate very long content before sending to the LLM', async () => {
+    const longNote = await db.create({
+      title: 'Very Long Note',
+      content: 'This is important context. '.repeat(2000), // ~52,000 characters
+    });
+
+    await request(app).post(`/notes/${longNote.id}/summarize`);
+
+    expect(mockCreate).toHaveBeenCalled();
+    const callArgs = mockCreate.mock.calls[0][0];
+    const prompt = callArgs.messages[0].content;
+
+    // Should not send the full 52k characters to the LLM
+    expect(prompt.length).toBeLessThan(10000);
+    // Should still contain the beginning of the content
+    expect(prompt).toContain('This is important context');
+  });
 });
