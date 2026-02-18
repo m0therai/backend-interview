@@ -7,6 +7,7 @@
     "test:debug": "vitest run tests/01-debug.test.js",
     "test:feature": "vitest run tests/02-feature.test.js",
     "test:llm": "vitest run tests/03-llm.test.js",
+    "test:production": "vitest run tests/04-production.test.js",
     "test": "vitest run",
     "test:all": "vitest run"
   },

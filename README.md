@@ -53,3 +53,20 @@ npm run test:llm
 ```
 
 Look at `src/llm.js`, read the test expectations, and fix the issues. Be ready to explain your choices (model, temperature, prompt structure).
+
+---
+
+## Bonus: Production Readiness (~10 min)
+
+**If we have time.** Rules: Use whatever AI tools you like.
+
+This API is going to production. Make the tests pass, then let's talk about what else you'd change.
+
+- Add pagination to `GET /notes` (limit/offset with metadata)
+- Tighten up input validation on `POST /notes`
+
+```bash
+npm run test:production
+```
+
+After the tests pass, be ready to discuss: rate limiting, caching, monitoring, error handling at scale — whatever you'd want before deploying this.
